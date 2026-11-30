@@ -97,6 +97,30 @@ public sealed class ShowcaseApiSpec(WebApplicationFactory<Program> factory) : IC
     }
 
     [Fact]
+    public async Task FormattingAnAmountRecordsItsDuration()
+    {
+        var recorded = new System.Collections.Concurrent.ConcurrentBag<(double Seconds, Dictionary<string, object?> Tags)>();
+        using var listener = new System.Diagnostics.Metrics.MeterListener();
+        listener.InstrumentPublished = (instrument, meterListener) =>
+        {
+            if (instrument.Meter.Name == "Hs.Showcase.Api" && instrument.Name == "showcase.amount.format.duration")
+            {
+                meterListener.EnableMeasurementEvents(instrument);
+            }
+        };
+        listener.SetMeasurementEventCallback<double>((_, seconds, tags, _) =>
+            recorded.Add((seconds, tags.ToArray().ToDictionary(tag => tag.Key, tag => tag.Value))));
+        listener.Start();
+
+        await _client.GetFromJsonAsync<AmountInWords>("/api/amount?value=7.25&currency=GBP&culture=nl-NL", Cancellation);
+
+        recorded.Should().Contain(measurement =>
+            measurement.Seconds > 0
+            && Equals(measurement.Tags["showcase.currency"], "GBP")
+            && Equals(measurement.Tags["showcase.culture"], "nl-NL"));
+    }
+
+    [Fact]
     public async Task DividingLosesNothing()
     {
         var result = await _client.GetFromJsonAsync<Division>("/api/divide?value=0.05&currency=EUR&shares=2", Cancellation);

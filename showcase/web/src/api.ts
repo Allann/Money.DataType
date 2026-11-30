@@ -1,3 +1,5 @@
+import { context, propagation, SpanKind, SpanStatusCode, trace } from '@opentelemetry/api'
+
 /** The showcase API (showcase/Hs.Showcase.Api): a thin HTTP layer over Hs.Core and Hs.Core.Money. */
 
 export type Language = { culture: string; name: string; nativeName: string }
@@ -34,16 +36,48 @@ export class ApiError extends Error {
 
 async function get<T>(path: string, query: Record<string, string>, signal?: AbortSignal): Promise<T> {
   const search = new URLSearchParams(query).toString()
-  const response = await fetch(`/api/${path}${search ? `?${search}` : ''}`, { signal })
-  if (!response.ok) {
-    const problem = (await response.json().catch(() => null)) as { title?: string; errors?: Record<string, string[]> } | null
-    const message =
-      response.status === 502
-        ? "The API isn't running. In VS Code, choose 'Showcase: React app' to start the API and UI together."
-        : (problem?.title ?? `The API answered ${response.status}.`)
-    throw new ApiError(message, problem?.errors)
+  const url = `/api/${path}${search ? `?${search}` : ''}`
+  const span = trace.getTracer('hs-showcase-web').startSpan(`GET /api/${path}`, {
+    kind: SpanKind.CLIENT,
+    attributes: {
+      'http.request.method': 'GET',
+      'url.full': new URL(url, window.location.origin).href,
+      'url.path': `/api/${path}`,
+      'server.address': window.location.hostname,
+      'page.route': window.location.pathname,
+      ...Object.fromEntries(Object.entries(query).map(([name, value]) => [`showcase.${name}`, value])),
+    },
+  })
+
+  try {
+    // The traceparent header makes the API's server span a child of this one, so one trace spans browser and API.
+    const headers = new Headers()
+    propagation.inject(trace.setSpan(context.active(), span), headers)
+    const response = await fetch(url, { signal, headers })
+    span.setAttribute('http.response.status_code', response.status)
+
+    if (!response.ok) {
+      span.setStatus({ code: SpanStatusCode.ERROR, message: `HTTP ${response.status}` })
+      const problem = (await response.json().catch(() => null)) as { title?: string; errors?: Record<string, string[]> } | null
+      const message =
+        response.status === 502
+          ? "The API isn't running. In VS Code, choose 'Showcase: React app' to start the API and UI together."
+          : (problem?.title ?? `The API answered ${response.status}.`)
+      throw new ApiError(message, problem?.errors)
+    }
+
+    return (await response.json()) as T
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      span.setAttribute('showcase.aborted', true)
+    } else {
+      span.setStatus({ code: SpanStatusCode.ERROR, message: error instanceof Error ? error.message : String(error) })
+      if (error instanceof Error) span.recordException(error)
+    }
+    throw error
+  } finally {
+    span.end()
   }
-  return (await response.json()) as T
 }
 
 export const api = {
