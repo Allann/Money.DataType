@@ -16,7 +16,9 @@
   </Folder>
   <Folder Name="/showcase/">
     <File Path="showcase/Directory.Build.props" />
+    <Project Path="showcase/Hs.Showcase.AppHost/Hs.Showcase.AppHost.csproj" />
     <Project Path="showcase/Hs.Showcase.Api/Hs.Showcase.Api.csproj" />
+    <Project Path="showcase/Hs.Showcase.ServiceDefaults/Hs.Showcase.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />

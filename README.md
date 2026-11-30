@@ -81,9 +81,15 @@ The front end calls [Hs.Showcase.Api](showcase/Hs.Showcase.Api/), a minimal ASP.
 input and returns JSON; it holds no money logic of its own.
 
 ```bash
-dotnet run --project showcase/Hs.Showcase.Api   # the API, on http://localhost:5080
-cd showcase/web && npm install && npm run dev    # the app, on http://localhost:5173
+dotnet run --project showcase/Hs.Showcase.AppHost # React dev server, API and Aspire dashboard
+cd showcase/web && npm install && npm run dev     # optional React dev server, on http://localhost:5173
 ```
+
+The Aspire dashboard displays the React dev server and API, including API request traces, logs, and HTTP server
+metrics such as request duration. The React dev server proxies API calls to the API endpoint discovered by
+Aspire. Each UI action that calls the API emits a browser client span, propagates its trace context, and is
+correlated with the API's server span in Aspire. For a single-process deployment, `npm run build` in
+`showcase/web` builds the app into the API's `wwwroot`, where the API serves it.
 
 In VS Code, choose **Showcase: React app** from Run and Debug to start the API and React app together.
 Choose **Showcase: API** to debug the API and open Scalar at `/scalar`, or **Showcase: React UI (API required)**
@@ -103,6 +109,8 @@ src/Hs.Core.Money           Amount, Currency, ExchangeRate, formatting, parsing,
 tests/Hs.Core.Tests         unit and property-based tests
 tests/Hs.Core.Money.Tests   unit, property-based and ISO 4217 conformance tests
 showcase/Hs.Showcase.Api    minimal API over the libraries, serving the web app
+showcase/Hs.Showcase.AppHost Aspire host and dashboard for the showcase API
+showcase/Hs.Showcase.ServiceDefaults shared OpenTelemetry and health-check configuration
 showcase/web                React front end: code tours and the cheque
 tests/Hs.Showcase.Api.Tests API tests through ASP.NET Core's pipeline
 benchmarks/                 BenchmarkDotNet benchmarks
