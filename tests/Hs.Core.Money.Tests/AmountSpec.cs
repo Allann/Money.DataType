@@ -1,6 +1,4 @@
 using System.Globalization;
-using AwesomeAssertions;
-using Xunit;
 
 namespace Hs.Core.Money.Tests.AmountSpec;
 
@@ -333,8 +331,6 @@ public class GivenIWantMoneyInMalagasyAriaryWhichHasFiveSubunits
 
 public class GivenIWantToConvertDoubleToDecimal
 {
-    private readonly Currency _euro = Currency.FromCode("EUR");
-
     private readonly ITestOutputHelper _output;
 
     public GivenIWantToConvertDoubleToDecimal(ITestOutputHelper output)

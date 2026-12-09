@@ -1,7 +1,4 @@
-using System.Globalization;
 using Hs.Core.Money.Extensions;
-using AwesomeAssertions;
-using Xunit;
 
 namespace Hs.Core.Money.Serialization.Tests;
 
@@ -134,7 +131,7 @@ public static class JsonSerializableSpec
 
             var clone = json.FromJson<TypeWithNullableMoneyProperty>();
 
-            if (!json.Contains("null"))
+            if (!json.Contains("null", StringComparison.Ordinal))
             {
                 clone!.Cash.Should().Be(money);
             }

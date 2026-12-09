@@ -1,5 +1,3 @@
-using AwesomeAssertions;
-using Xunit;
 using Hs.Core.Money.Tests.Helpers;
 
 namespace Hs.Core.Money.Tests.ExchangeRateSpec;

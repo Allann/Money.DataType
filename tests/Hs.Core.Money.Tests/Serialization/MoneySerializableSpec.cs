@@ -1,7 +1,5 @@
 using Hs.Core.Money.Extensions;
 using Hs.Core.Money.Tests.Serialization;
-using AwesomeAssertions;
-using Xunit;
 
 namespace Hs.Core.Money.Serialization.Tests.AmountSerializableSpec;
 

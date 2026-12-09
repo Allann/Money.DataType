@@ -1,5 +1,3 @@
-using Xunit;
-
 namespace Hs.Core.Money.Tests.Serialization;
 
 public class ValidJsonTestData : TheoryData<string, Amount>

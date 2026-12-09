@@ -1,5 +1,3 @@
-using AwesomeAssertions;
-using Xunit;
 using Hs.Core.Money.Extensions;
 
 namespace Hs.Core.Money.Tests.Extensions;

@@ -1,7 +1,5 @@
 using System.Globalization;
 using Hs.Core.Money.Tests.Helpers;
-using AwesomeAssertions;
-using Xunit;
 
 namespace Hs.Core.Money.Tests.AmountBinaryOperatorsSpec;
 
@@ -135,7 +133,7 @@ public class GivenIWantToAddAndSubstractAmount
     }
 
     [Theory, MemberData(nameof(TestData))]
-#pragma warning disable xUnit1026 // Theory methods should use all of their parameters
+#pragma warning disable xUnit1026, IDE0060 // Theory methods share TestData, so not every one uses "expected"
     public void WhenUsingAdditionOperatorWithDifferentCurrency_ThenThrowException(decimal value1, decimal value2, decimal expected)
     {
         var money1 = new Amount(value1, "EUR");
@@ -178,7 +176,7 @@ public class GivenIWantToAddAndSubstractAmount
 
         action.Should().Throw<InvalidCurrencyException>().WithMessage("The requested operation expected the currency*");
     }
-#pragma warning restore xUnit1026 // Theory methods should use all of their parameters
+#pragma warning restore xUnit1026, IDE0060
 }
 
 public class GivenIWantToMultiplyAndDivideAmount

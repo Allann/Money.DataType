@@ -1,7 +1,5 @@
 using System.Globalization;
 using Hs.Core.Money.Tests.Helpers;
-using AwesomeAssertions;
-using Xunit;
 
 namespace Hs.Core.Money.Tests.AmountParsableSpec;
 

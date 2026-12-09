@@ -1,6 +1,4 @@
 using System.Globalization;
-using AwesomeAssertions;
-using Xunit;
 using System.Xml.Linq;
 using Hs.Core.Money.Extensions;
 

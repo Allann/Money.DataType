@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Reflection;
-using Xunit.Sdk;
 using Xunit.v3;
 
 namespace Hs.Core.Money.Tests.Helpers;
@@ -45,6 +44,7 @@ public class UseCultureAttribute : BeforeAfterTestAttribute
     /// and replaces them with the new cultures defined in the constructor.
     /// </summary>
     /// <param name="methodUnderTest">The method under test</param>
+    /// <param name="test">The xUnit test being run</param>
     public override void Before(MethodInfo methodUnderTest, IXunitTest test)
     {
         _originalCulture = Thread.CurrentThread.CurrentCulture;
@@ -61,6 +61,7 @@ public class UseCultureAttribute : BeforeAfterTestAttribute
     /// <see cref="CultureInfo.CurrentUICulture" /> to <see cref="Thread.CurrentPrincipal" />
     /// </summary>
     /// <param name="methodUnderTest">The method under test</param>
+    /// <param name="test">The xUnit test being run</param>
     public override void After(MethodInfo methodUnderTest, IXunitTest test)
     {
         Thread.CurrentThread.CurrentCulture = _originalCulture!; // set in Before, which xunit always runs first

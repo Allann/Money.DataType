@@ -1,6 +1,3 @@
-using AwesomeAssertions;
-using Xunit;
-
 namespace Hs.Core.Money.Tests.AmountComparableSpec;
 
 public class GivenIWantToCompareAmount
