@@ -23,7 +23,7 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), api => api.UseHttpLogging());
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase), api => api.UseHttpLogging());
 
 // The React app, built into wwwroot by `npm run build` in showcase/web.
 app.UseDefaultFiles();

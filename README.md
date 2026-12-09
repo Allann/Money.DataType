@@ -91,7 +91,9 @@ Aspire. Each UI action that calls the API emits a browser client span, propagate
 correlated with the API's server span in Aspire. For a single-process deployment, `npm run build` in
 `showcase/web` builds the app into the API's `wwwroot`, where the API serves it.
 
-In VS Code, choose **Showcase: React app** from Run and Debug to start the API and React app together.
+In VS Code, choose **Showcase: Aspire (dashboard)** from Run and Debug to start the AppHost and open the Aspire
+dashboard, already signed in, in your external browser. Choose **Showcase: React app** to start the API and React
+app together without Aspire.
 Choose **Showcase: API** to debug the API and open Scalar at `/scalar`, or **Showcase: React UI (API required)**
 to run the front end on its own. Scalar lets you inspect and try the API operations. The React app proxies API
 requests to `http://localhost:5080`, so start the API as well when you want to exercise its endpoints

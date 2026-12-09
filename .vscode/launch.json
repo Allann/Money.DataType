@@ -2,6 +2,26 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Showcase: Aspire (dashboard)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "prepare showcase AppHost",
+      "program": "${workspaceFolder}/showcase/Hs.Showcase.AppHost/bin/Debug/net10.0/Hs.Showcase.AppHost.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/showcase/Hs.Showcase.AppHost",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development",
+        "ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL": "https://localhost:18890"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Login to the dashboard at\\s+(https?://\\S+)",
+        "uriFormat": "%s"
+      }
+    },
+    {
       "name": "Showcase: API",
       "type": "coreclr",
       "request": "launch",
